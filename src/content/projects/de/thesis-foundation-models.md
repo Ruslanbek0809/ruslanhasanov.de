@@ -8,13 +8,20 @@ description: "Fallstudie Masterarbeit: sechs vortrainierte Foundation Models fü
 period: 09/2026 – 03/2027
 context: TU Ilmenau, Fachgebiet Datenbanken und Informationssysteme (Databases and Information Systems Group). Einzelarbeit. Noch keine Note.
 badge: { label: In Arbeit, tone: progress }
-summary: "Ich vergleiche sechs vortrainierte Zeitreihenmodelle mit trainierten Baselines auf echten Sensordaten. Im vorläufigen Pilot senkte Chronos-2 den 24-h-Fehler um rund 29 %. Die Werte können sich noch ändern."
+summary: "Ich vergleiche sechs vortrainierte Zeitreihenmodelle mit trainierten Baselines auf echten Sensordaten. Im vorläufigen Pilot senkte Chronos-2 den 24-h-Fehler gegenüber der saisonal-naiven Referenz um rund 29 %. Die Werte können sich noch ändern."
 tags: [Python, PyTorch, Chronos-2, FastAPI, Docker, HPC]
 figures:
   - { label: Vortrainierte Modelle, value: "6" }
   - { label: Rollierende Prognosen, value: "1.000+ / Modell" }
   - { label: Rechenleistung, value: "4× A100" }
   - { label: Antwortzeit des Dienstes, value: "0,5–1,7 s" }
+chart:
+  title: 24-h-Fehler gegenüber der saisonal-naiven Referenz
+  bars:
+    - { label: Saisonal-naive Referenz, percent: 100, value: "100 %" }
+    - { label: Beste trainierte Baseline, percent: 82, value: "−18 %" }
+    - { label: Chronos-2, percent: 71, value: "−29 %", accent: true }
+  note: Kürzer ist besser. Vorläufiger Pilot, die Werte können sich noch ändern.
 highlight: "Meine ersten 80-%-Intervalle enthielten nur 70–74 % der echten Werte. Nach der Rekalibrierung waren es 80 %."
 stack: [Python, PyTorch, Chronos-2, TimesFM-2.5, Moirai-2, DeepAR, PatchTST, FastAPI, Docker, Linux, HPC, SSH]
 links: []
@@ -37,6 +44,6 @@ Ich vergleiche sechs vortrainierte Modelle, zum Beispiel Chronos-2 und TimesFM-2
 > Das sind vorläufige Pilotergebnisse. Die Arbeit läuft noch, und die Werte können sich ändern.
 
 - Alle sechs vortrainierten Modelle schlagen die saisonal-naive Referenz in 30 von 30 Tests. Diese einfache Referenz wiederholt den letzten saisonalen Zyklus.
-- Chronos-2 senkte den 24-h-Fehler um 29 %. Die beste trainierte Baseline senkte ihn um 18 %.
+- Chronos-2 senkte den 24-h-Fehler gegenüber dieser Referenz um 29 %. Die beste trainierte Baseline senkte ihn um 18 %.
 - Vor der Rekalibrierung enthielten die 80-%-Intervalle 70–74 % der echten Werte. Danach waren es 80 %.
 - Ein FastAPI-Dienst liefert eine Prognose mit 80-%-Band in 0,5–1,7 s.

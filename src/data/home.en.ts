@@ -54,8 +54,7 @@ const home: HomeContent = {
       {
         index: '[forecast error]',
         value: '29 %',
-        caption: 'lower 24-hour error (preliminary pilot)',
-        bars: { reference: 'seasonal-naive', model: 'Chronos-2', ratio: 0.71 },
+        caption: 'lower 24-hour error than the seasonal-naive reference (preliminary pilot)',
       },
       { index: '[experiments]', value: '192', caption: 'LLM forecasting experiments' },
       { index: '[scale]', value: '55,000+', caption: 'app downloads' },
@@ -64,9 +63,26 @@ const home: HomeContent = {
 
   work: { eyebrow: 'work', heading: 'Featured work' },
 
-  shipped: {
-    eyebrow: 'shipped',
-    heading: 'Shipped software',
+  about: {
+    eyebrow: 'about',
+    heading: 'About',
+    paragraphs: [
+      'I am Ruslan. For four years I built mobile apps for companies in Turkmenistan and Hungary. Then I came to Germany for a master’s on a full DAAD scholarship, and now I work on machine learning, mostly forecasting and LLM agents.',
+      'I study Computer and Systems Engineering at TU Ilmenau and live in Bremerhaven. My coursework is done (90 CP, average grade 2.1), and I am writing my thesis until March 2027.',
+      'In my research project I tested if general-purpose LLMs can forecast sensor data. They could not do it reliably. That is how I got to my thesis topic: pretrained models built only for time series, tested on real smart-city sensor data.',
+    ],
+    now: {
+      label: 'Currently',
+      text: [
+        "Master's thesis at TU Ilmenau, 09/2026 – 03/2027.",
+        'Databases and Information Systems Group.',
+      ],
+    },
+  },
+
+  experience: {
+    eyebrow: 'experience',
+    heading: 'Experience & education',
     intro: 'Before my master’s, I spent four years building mobile apps, mostly in Flutter.',
     jobs: [
       {
@@ -96,141 +112,6 @@ const home: HomeContent = {
         period: '12/2019 – 11/2020',
         place: 'Ashgabat, Turkmenistan',
         text: 'I covered about 90 % of the app lifecycle, from concept to support. I improved the performance of a production app by 70 %.',
-      },
-      {
-        name: 'Digital Solution 2020',
-        role: 'Competition entry',
-        period: '12/2020',
-        text: 'I led an e-health system for doctors and patients. 1st place of 23 teams in healthcare.',
-      },
-    ],
-    openSourceHeading: 'Open source',
-    repos: [
-      {
-        name: 'Yummify',
-        url: 'https://github.com/Ruslanbek0809/Yummify',
-        stars: '30 stars',
-        lang: 'Dart',
-        text: 'Restaurant menu app in Flutter. MVVM, Stacked, JSON API.',
-      },
-      {
-        name: 'DigitalSignature',
-        url: 'https://github.com/Ruslanbek0809/DigitalSignature',
-        stars: '16 stars',
-        lang: 'Dart',
-        text: 'Digital signature app “E-Gol”.',
-      },
-      {
-        name: 'yoda_restoran',
-        url: 'https://github.com/Ruslanbek0809/yoda_restoran',
-        stars: '2 stars',
-        lang: 'Dart',
-        text: 'Restaurant app in MVVM clean architecture.',
-      },
-      {
-        name: 'thuri_cycle',
-        url: 'https://github.com/Ruslanbek0809/thuri_cycle',
-        lang: 'Dart',
-        text: 'App for recycling and waste reduction in Thuringia.',
-      },
-      {
-        name: 'sensbee_nvp',
-        url: 'https://github.com/Ruslanbek0809/sensbee_nvp',
-        lang: 'Python',
-        text: 'FastAPI service that predicts the next value of smart-city sensor data.',
-      },
-      {
-        name: 'hw-verif-agent',
-        url: 'https://github.com/Ruslanbek0809/hw-verif-agent',
-        lang: 'SystemVerilog, Python',
-        text: 'Python LLM agent that writes SystemVerilog testbenches.',
-      },
-      {
-        name: 'img_harmnztn_impls',
-        url: 'https://github.com/Ruslanbek0809/img_harmnztn_impls',
-        lang: 'Python',
-        text: 'Implementations of classic image harmonization methods.',
-      },
-    ],
-  },
-
-  about: {
-    eyebrow: 'about',
-    heading: 'About',
-    paragraphs: [
-      'I am Ruslan. For four years I built mobile apps for companies in Turkmenistan and Hungary. Then I came to Germany for a master’s on a full DAAD scholarship, and now I work on machine learning, mostly forecasting and LLM agents.',
-      'I study Computer and Systems Engineering at TU Ilmenau and live in Bremerhaven. My coursework is done (90 CP, average grade 2.1), and I am writing my thesis until March 2027.',
-      'In my research project I tested if general-purpose LLMs can forecast sensor data. They could not do it reliably. That is how I got to my thesis topic: pretrained models built only for time series, tested on real smart-city sensor data.',
-    ],
-    now: {
-      label: 'Currently',
-      text: [
-        "Master's thesis at TU Ilmenau, 09/2026 – 03/2027.",
-        'Databases and Information Systems Group.',
-      ],
-    },
-  },
-
-  experience: {
-    eyebrow: 'experience',
-    heading: 'Experience & education',
-    legend: { work: 'Work', study: 'Studies' },
-    items: [
-      {
-        period: '09/2026 – 03/2027',
-        title: "Master's thesis (time-series foundation models)",
-        org: 'TU Ilmenau, Databases and Information Systems Group',
-        place: 'Ilmenau, Germany',
-        kind: 'study',
-      },
-      {
-        period: '04/2026 – 08/2026',
-        title: 'Group studies: LLM-agent hardware verification',
-        org: 'TU Ilmenau',
-        place: 'Ilmenau, Germany',
-        kind: 'study',
-      },
-      {
-        period: '10/2025 – 03/2026',
-        title: 'Research project: zero-shot forecasting with LLMs',
-        org: 'TU Ilmenau',
-        place: 'Ilmenau, Germany',
-        kind: 'study',
-      },
-      {
-        period: '10/2024 – 03/2027',
-        title: 'M.Sc. student, DAAD scholar',
-        org: 'TU Ilmenau',
-        place: 'Ilmenau, Germany',
-        kind: 'study',
-      },
-      {
-        period: '09/2023 – 09/2024',
-        title: 'Software Developer (Mobile and Client Applications)',
-        org: 'Flipgoo',
-        place: 'Budapest, Hungary',
-        kind: 'work',
-      },
-      {
-        period: '03/2021 – 02/2024',
-        title: 'Software Developer (Mobile and Client Applications)',
-        org: 'Yashyl Ada',
-        place: 'Ashgabat, Turkmenistan',
-        kind: 'work',
-      },
-      {
-        period: '11/2020 – 03/2021',
-        title: 'Flutter Developer',
-        org: 'Freelance',
-        place: 'Ashgabat, Turkmenistan',
-        kind: 'work',
-      },
-      {
-        period: '12/2019 – 11/2020',
-        title: 'Junior Software Developer (Mobile)',
-        org: 'Sanly Galam',
-        place: 'Ashgabat, Turkmenistan',
-        kind: 'work',
       },
     ],
     educationHeading: 'Education',
@@ -268,6 +149,58 @@ const home: HomeContent = {
         detail:
           'Digital Solution 2020, Ashgabat. I led an e-health system for doctors and patients.',
         period: '12/2020',
+      },
+    ],
+  },
+
+  openSource: {
+    eyebrow: 'open source',
+    heading: 'Open source',
+    repos: [
+      {
+        name: 'sensbee_nvp',
+        url: 'https://github.com/Ruslanbek0809/sensbee_nvp',
+        lang: 'Python',
+        text: 'FastAPI service that predicts the next value of smart-city sensor data.',
+      },
+      {
+        name: 'hw-verif-agent',
+        url: 'https://github.com/Ruslanbek0809/hw-verif-agent',
+        lang: 'SystemVerilog, Python',
+        text: 'Python LLM agent that writes SystemVerilog testbenches.',
+      },
+      {
+        name: 'img_harmnztn_impls',
+        url: 'https://github.com/Ruslanbek0809/img_harmnztn_impls',
+        lang: 'Python',
+        text: 'Implementations of classic image harmonization methods.',
+      },
+      {
+        name: 'Yummify',
+        url: 'https://github.com/Ruslanbek0809/Yummify',
+        stars: '30 stars',
+        lang: 'Dart',
+        text: 'Restaurant menu app in Flutter. MVVM, Stacked, JSON API.',
+      },
+      {
+        name: 'DigitalSignature',
+        url: 'https://github.com/Ruslanbek0809/DigitalSignature',
+        stars: '16 stars',
+        lang: 'Dart',
+        text: 'Digital signature app “E-Gol”.',
+      },
+      {
+        name: 'yoda_restoran',
+        url: 'https://github.com/Ruslanbek0809/yoda_restoran',
+        stars: '2 stars',
+        lang: 'Dart',
+        text: 'Restaurant app in MVVM clean architecture.',
+      },
+      {
+        name: 'thuri_cycle',
+        url: 'https://github.com/Ruslanbek0809/thuri_cycle',
+        lang: 'Dart',
+        text: 'App for recycling and waste reduction in Thuringia.',
       },
     ],
   },

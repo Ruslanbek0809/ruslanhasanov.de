@@ -6,6 +6,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { projectSlug, type Project } from '../lib/projects';
 import ExternalLink from './ExternalLink.astro';
 import Icon from './Icon.astro';
+import ResultChart from './ResultChart.astro';
 
 interface Props {
   locale: Locale;
@@ -61,6 +62,7 @@ const { Content } = await render(entry);
       </div>
 
       <aside class="side">
+        {data.chart && <ResultChart chart={data.chart} />}
         {
           data.figures.length > 0 && (
             <dl class="figs">

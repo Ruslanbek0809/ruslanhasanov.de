@@ -18,6 +18,7 @@ npm run check        # type and template diagnostics (astro check)
 npm run build        # static output in dist/
 npm run preview      # serve dist/ locally
 npm run check:links  # after a build: every internal link must resolve
+npm run check:layout # after a build: no sideways scrolling, header on one row (needs Chrome)
 ```
 
 The npm scripts set `ASTRO_TELEMETRY_DISABLED=1`, so Astro sends no usage data.
@@ -28,7 +29,7 @@ Editing text never means touching components.
 
 | What | English | German |
 | --- | --- | --- |
-| Home page (hero, highlights, shipped software, about, experience, skills, contact, SEO title/description) | `src/data/home.en.ts` | `src/data/home.de.ts` |
+| Home page (hero, highlights, experience, open source, about, skills, contact, SEO title/description) | `src/data/home.en.ts` | `src/data/home.de.ts` |
 | Case studies (one Markdown file per project) | `src/content/projects/en/*.md` | `src/content/projects/de/*.md` |
 | Imprint / privacy policy | `src/content/legal/en/*.md` | `src/content/legal/de/*.md` |
 | Interface strings (navigation, buttons, labels, 404) | `src/i18n/ui.ts` (`en`) | `src/i18n/ui.ts` (`de`) |
@@ -40,7 +41,7 @@ Both home files follow the type in `src/data/types.ts`: if a field is missing in
 
 1. Copy an existing file, e.g. `src/content/projects/en/llm-forecasting.md`, to `src/content/projects/en/<slug>.md`. The file name becomes the URL: `/work/<slug>/`.
 2. Create the German version with the **same file name** in `src/content/projects/de/`. The build fails if a project exists in only one language.
-3. Fill in the frontmatter (`order` sets the position on the home page; `wide: true` makes the card span both columns and shows `figures`) and write the Problem / Approach / Results sections in Markdown.
+3. Fill in the frontmatter (`order` sets the position on the home page; `wide: true` makes the card span both columns and shows `figures`) and write the Problem / Approach / Results sections in Markdown. Optional: `chart` (result bars as a percentage of a reference) and `flow` (steps shown on the card).
 4. `npm run build`. The home page card, the case-study page, the next-project link and the sitemap update automatically.
 
 ## Switch the hero variant

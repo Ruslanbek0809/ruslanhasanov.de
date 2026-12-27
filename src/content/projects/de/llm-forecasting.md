@@ -9,6 +9,7 @@ context: TU Ilmenau, SensBee-Plattform für Smart Cities. Note 1,3.
 badge: { label: "Note 1,3", tone: ok }
 summary: "FastAPI-Dienst, der IoT-Sensordaten mit LLMs prognostiziert. Ich habe 192 Experimente mit 4 LLMs durchgeführt. Allgemeine LLMs lieferten auf numerischen Sensordaten unzuverlässige Prognosen."
 tags: [Python, FastAPI, LLMs]
+flow: [Abrufen, Resampling, Normalisieren, Serialisieren, LLM, Filtern / Aggregieren]
 highlight: "Aus diesem negativen Ergebnis entstand das Thema meiner Masterarbeit: Modelle, die nur für Zeitreihen gebaut sind."
 stack: [Python, FastAPI, LLMs, IoT-Sensordaten]
 links:

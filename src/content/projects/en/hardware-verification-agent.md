@@ -9,6 +9,7 @@ context: "TU Ilmenau, team of 3. I contributed to all parts of the agent: design
 badge: { label: Team of 3, tone: neutral }
 summary: "A Python LLM agent (LangGraph, tool use) writes SystemVerilog testbenches. Three checker sub-agents decide by majority vote. We measured how many planted bugs (mutants) the testbenches catch on VerilogEval designs."
 tags: [Python, LangGraph, SystemVerilog]
+flow: [Agent writes testbench, 3 checkers vote, Mutation testing]
 highlight: "Three checkers vote, so the result does not depend on one model. Mutation testing measures how many planted bugs the testbenches catch."
 stack: [Python, LangGraph, SystemVerilog, VerilogEval, mutation testing]
 links:

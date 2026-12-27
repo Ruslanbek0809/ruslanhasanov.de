@@ -38,28 +38,23 @@ export interface HomeContent {
       index: string;
       value: string;
       caption: string;
-      /** Optional mini bar chart: reference bar at 100 %, model bar at `ratio`. */
-      bars?: { reference: string; model: string; ratio: number };
     }[];
   };
   work: SectionHead;
-  shipped: SectionHead & {
-    intro: string;
-    jobs: { name: string; role: string; period: string; place?: string; text: string }[];
-    openSourceHeading: string;
-    repos: { name: string; url: string; stars?: string; lang: string; text: string }[];
-  };
   about: SectionHead & {
     paragraphs: string[];
     now: { label: string; text: string[] };
   };
   experience: SectionHead & {
-    legend: { work: string; study: string };
-    items: { period: string; title: string; org?: string; place: string; kind: 'work' | 'study' }[];
+    intro: string;
+    jobs: { name: string; role: string; period: string; place: string; text: string }[];
     educationHeading: string;
     education: { degree: string; school: string; period: string; details: string }[];
     awardsHeading: string;
     awards: { title: string; detail: string; period: string }[];
+  };
+  openSource: SectionHead & {
+    repos: { name: string; url: string; stars?: string; lang: string; text: string }[];
   };
   skills: SectionHead & {
     groups: { title: string; items: string[] }[];

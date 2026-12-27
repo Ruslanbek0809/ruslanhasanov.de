@@ -29,6 +29,8 @@ export interface UiStrings {
     noLinks: string;
     highlight: string;
     readMore: string;
+    /** Accessible name of the step list on project cards. */
+    flow: string;
   };
   legal: { updated: string };
   notFound: {
@@ -70,6 +72,7 @@ export const ui: Record<Locale, UiStrings> = {
       noLinks: 'No public links yet.',
       highlight: 'Worth noting',
       readMore: 'Read case study',
+      flow: 'How it works',
     },
     legal: {
       updated: 'Last updated',
@@ -114,6 +117,7 @@ export const ui: Record<Locale, UiStrings> = {
       noLinks: 'Noch keine öffentlichen Links.',
       highlight: 'Technisch interessant',
       readMore: 'Fallstudie lesen',
+      flow: 'So funktioniert es',
     },
     legal: {
       updated: 'Stand',

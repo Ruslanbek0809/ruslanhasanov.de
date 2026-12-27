@@ -54,19 +54,35 @@ const home: HomeContent = {
       {
         index: '[Prognosefehler]',
         value: '29 %',
-        caption: 'geringerer 24-h-Fehler (vorläufiger Pilot)',
-        bars: { reference: 'saisonal naiv', model: 'Chronos-2', ratio: 0.71 },
+        caption: 'geringerer 24-h-Fehler als die saisonal-naive Referenz (vorläufiger Pilot)',
       },
-      { index: '[Experimente]', value: '192', caption: 'LLM-Prognoseexperimente' },
+      { index: '[Experimente]', value: '192', caption: 'LLM-Prognose\u00adexperimente' },
       { index: '[Reichweite]', value: '55.000+', caption: 'App-Downloads' },
     ],
   },
 
   work: { eyebrow: 'projekte', heading: 'Ausgewählte Projekte' },
 
-  shipped: {
-    eyebrow: 'software',
-    heading: 'Produktive Software',
+  about: {
+    eyebrow: 'über mich',
+    heading: 'Über mich',
+    paragraphs: [
+      'Ich bin Ruslan. Vier Jahre lang habe ich mobile Apps für Firmen in Turkmenistan und Ungarn entwickelt. Dann bin ich mit einem DAAD-Vollstipendium für den Master nach Deutschland gekommen. Heute arbeite ich an maschinellem Lernen, vor allem an Prognosen und LLM-Agenten.',
+      'Ich studiere Computer and Systems Engineering an der TU Ilmenau und wohne in Bremerhaven. Alle Module sind abgeschlossen (90 CP, Durchschnitt 2,1). Die Masterarbeit schreibe ich bis März 2027.',
+      'Im Forschungsprojekt habe ich getestet, ob allgemeine LLMs Sensordaten vorhersagen können. Zuverlässig ging das nicht. So kam ich zum Thema meiner Masterarbeit: vortrainierte Modelle, die nur für Zeitreihen gebaut sind, getestet auf echten Sensordaten einer Smart City.',
+    ],
+    now: {
+      label: 'Aktuell',
+      text: [
+        'Masterarbeit an der TU Ilmenau, 09/2026 – 03/2027.',
+        'Fachgebiet Datenbanken und Informationssysteme.',
+      ],
+    },
+  },
+
+  experience: {
+    eyebrow: 'werdegang',
+    heading: 'Werdegang & Ausbildung',
     intro: 'Vor dem Master habe ich vier Jahre lang mobile Apps entwickelt, meist mit Flutter.',
     jobs: [
       {
@@ -96,141 +112,6 @@ const home: HomeContent = {
         period: '12/2019 – 11/2020',
         place: 'Aschgabat, Turkmenistan',
         text: 'Ich habe rund 90 % des App-Lebenszyklus abgedeckt, von der Konzeption bis zum Support. Die Performance einer produktiven App habe ich um 70 % verbessert.',
-      },
-      {
-        name: 'Digital Solution 2020',
-        role: 'Wettbewerb',
-        period: '12/2020',
-        text: 'Ich habe ein E-Health-System für Ärztinnen/Ärzte und Patientinnen/Patienten geleitet. 1. Platz unter 23 Teams im Bereich Gesundheit.',
-      },
-    ],
-    openSourceHeading: 'Open Source',
-    repos: [
-      {
-        name: 'Yummify',
-        url: 'https://github.com/Ruslanbek0809/Yummify',
-        stars: '30 Sterne',
-        lang: 'Dart',
-        text: 'Flutter-App für Restaurantmenüs. MVVM, Stacked, JSON-API.',
-      },
-      {
-        name: 'DigitalSignature',
-        url: 'https://github.com/Ruslanbek0809/DigitalSignature',
-        stars: '16 Sterne',
-        lang: 'Dart',
-        text: 'App für digitale Signaturen, „E-Gol“.',
-      },
-      {
-        name: 'yoda_restoran',
-        url: 'https://github.com/Ruslanbek0809/yoda_restoran',
-        stars: '2 Sterne',
-        lang: 'Dart',
-        text: 'Restaurant-App in MVVM Clean Architecture.',
-      },
-      {
-        name: 'thuri_cycle',
-        url: 'https://github.com/Ruslanbek0809/thuri_cycle',
-        lang: 'Dart',
-        text: 'App zu Recycling und Müllvermeidung in Thüringen.',
-      },
-      {
-        name: 'sensbee_nvp',
-        url: 'https://github.com/Ruslanbek0809/sensbee_nvp',
-        lang: 'Python',
-        text: 'FastAPI-Dienst, der den nächsten Wert von Smart-City-Sensordaten vorhersagt.',
-      },
-      {
-        name: 'hw-verif-agent',
-        url: 'https://github.com/Ruslanbek0809/hw-verif-agent',
-        lang: 'SystemVerilog, Python',
-        text: 'Python-LLM-Agent, der SystemVerilog-Testbenches schreibt.',
-      },
-      {
-        name: 'img_harmnztn_impls',
-        url: 'https://github.com/Ruslanbek0809/img_harmnztn_impls',
-        lang: 'Python',
-        text: 'Umsetzungen klassischer Verfahren zur Bildharmonisierung.',
-      },
-    ],
-  },
-
-  about: {
-    eyebrow: 'über mich',
-    heading: 'Über mich',
-    paragraphs: [
-      'Ich bin Ruslan. Vier Jahre lang habe ich mobile Apps für Firmen in Turkmenistan und Ungarn entwickelt. Dann bin ich mit einem DAAD-Vollstipendium für den Master nach Deutschland gekommen. Heute arbeite ich an maschinellem Lernen, vor allem an Prognosen und LLM-Agenten.',
-      'Ich studiere Computer and Systems Engineering an der TU Ilmenau und wohne in Bremerhaven. Alle Module sind abgeschlossen (90 CP, Durchschnitt 2,1). Die Masterarbeit schreibe ich bis März 2027.',
-      'Im Forschungsprojekt habe ich getestet, ob allgemeine LLMs Sensordaten vorhersagen können. Zuverlässig ging das nicht. So kam ich zum Thema meiner Masterarbeit: vortrainierte Modelle, die nur für Zeitreihen gebaut sind, getestet auf echten Sensordaten einer Smart City.',
-    ],
-    now: {
-      label: 'Aktuell',
-      text: [
-        'Masterarbeit an der TU Ilmenau, 09/2026 – 03/2027.',
-        'Fachgebiet Datenbanken und Informationssysteme.',
-      ],
-    },
-  },
-
-  experience: {
-    eyebrow: 'werdegang',
-    heading: 'Werdegang & Ausbildung',
-    legend: { work: 'Beruf', study: 'Studium' },
-    items: [
-      {
-        period: '09/2026 – 03/2027',
-        title: 'Masterarbeit (Foundation Models für Zeitreihen)',
-        org: 'TU Ilmenau, Fachgebiet Datenbanken und Informationssysteme',
-        place: 'Ilmenau, Deutschland',
-        kind: 'study',
-      },
-      {
-        period: '04/2026 – 08/2026',
-        title: 'Gruppenstudien: LLM-Agent für Hardware-Verifikation',
-        org: 'TU Ilmenau',
-        place: 'Ilmenau, Deutschland',
-        kind: 'study',
-      },
-      {
-        period: '10/2025 – 03/2026',
-        title: 'Forschungsprojekt: Zero-Shot-Zeitreihenprognose mit LLMs',
-        org: 'TU Ilmenau',
-        place: 'Ilmenau, Deutschland',
-        kind: 'study',
-      },
-      {
-        period: '10/2024 – 03/2027',
-        title: 'M.Sc.-Student, DAAD-Stipendiat',
-        org: 'TU Ilmenau',
-        place: 'Ilmenau, Deutschland',
-        kind: 'study',
-      },
-      {
-        period: '09/2023 – 09/2024',
-        title: 'Softwareentwickler (Mobile, Client-Anwendungen)',
-        org: 'Flipgoo',
-        place: 'Budapest, Ungarn',
-        kind: 'work',
-      },
-      {
-        period: '03/2021 – 02/2024',
-        title: 'Softwareentwickler (Mobile, Client-Anwendungen)',
-        org: 'Yashyl Ada',
-        place: 'Aschgabat, Turkmenistan',
-        kind: 'work',
-      },
-      {
-        period: '11/2020 – 03/2021',
-        title: 'Flutter-Entwickler',
-        org: 'Freelance Softwareentwicklung',
-        place: 'Aschgabat, Turkmenistan',
-        kind: 'work',
-      },
-      {
-        period: '12/2019 – 11/2020',
-        title: 'Junior-Softwareentwickler (Mobile)',
-        org: 'Sanly Galam',
-        place: 'Aschgabat, Turkmenistan',
-        kind: 'work',
       },
     ],
     educationHeading: 'Ausbildung',
@@ -268,6 +149,58 @@ const home: HomeContent = {
         detail:
           'Wettbewerb Digital Solution 2020, Aschgabat. Leitung eines E-Health-Systems für Ärztinnen/Ärzte und Patientinnen/Patienten.',
         period: '12/2020',
+      },
+    ],
+  },
+
+  openSource: {
+    eyebrow: 'open source',
+    heading: 'Open Source',
+    repos: [
+      {
+        name: 'sensbee_nvp',
+        url: 'https://github.com/Ruslanbek0809/sensbee_nvp',
+        lang: 'Python',
+        text: 'FastAPI-Dienst, der den nächsten Wert von Smart-City-Sensordaten vorhersagt.',
+      },
+      {
+        name: 'hw-verif-agent',
+        url: 'https://github.com/Ruslanbek0809/hw-verif-agent',
+        lang: 'SystemVerilog, Python',
+        text: 'Python-LLM-Agent, der SystemVerilog-Testbenches schreibt.',
+      },
+      {
+        name: 'img_harmnztn_impls',
+        url: 'https://github.com/Ruslanbek0809/img_harmnztn_impls',
+        lang: 'Python',
+        text: 'Umsetzungen klassischer Verfahren zur Bildharmonisierung.',
+      },
+      {
+        name: 'Yummify',
+        url: 'https://github.com/Ruslanbek0809/Yummify',
+        stars: '30 Sterne',
+        lang: 'Dart',
+        text: 'Flutter-App für Restaurantmenüs. MVVM, Stacked, JSON-API.',
+      },
+      {
+        name: 'DigitalSignature',
+        url: 'https://github.com/Ruslanbek0809/DigitalSignature',
+        stars: '16 Sterne',
+        lang: 'Dart',
+        text: 'App für digitale Signaturen, „E-Gol“.',
+      },
+      {
+        name: 'yoda_restoran',
+        url: 'https://github.com/Ruslanbek0809/yoda_restoran',
+        stars: '2 Sterne',
+        lang: 'Dart',
+        text: 'Restaurant-App in MVVM Clean Architecture.',
+      },
+      {
+        name: 'thuri_cycle',
+        url: 'https://github.com/Ruslanbek0809/thuri_cycle',
+        lang: 'Dart',
+        text: 'App zu Recycling und Müllvermeidung in Thüringen.',
       },
     ],
   },

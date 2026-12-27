@@ -9,6 +9,7 @@ context: TU Ilmenau, SensBee smart-city platform. Grade 1.3.
 badge: { label: Grade 1.3, tone: ok }
 summary: "A FastAPI service that forecasts IoT sensor data with LLMs. I ran 192 experiments with 4 LLMs. General-purpose LLMs gave unreliable forecasts on numeric sensor data."
 tags: [Python, FastAPI, LLMs]
+flow: [Fetch, Resample, Normalize, Serialize, LLM, Filter / aggregate]
 highlight: "This negative result led to my thesis topic: models that are built only for time series."
 stack: [Python, FastAPI, LLMs, IoT sensor data]
 links:

@@ -23,6 +23,16 @@ const projects = defineCollection({
     summary: z.string(),
     tags: z.array(z.string()),
     figures: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+    /** Result bars, `percent` of the reference (= 100). Shown on the card and the case-study page. */
+    chart: z
+      .object({
+        title: z.string(),
+        note: z.string(),
+        bars: z.array(z.object({ label: z.string(), percent: z.number().min(0).max(100), value: z.string(), accent: z.boolean().default(false) })),
+      })
+      .optional(),
+    /** Steps of the system in order, shown on the home page card. */
+    flow: z.array(z.string()).default([]),
     highlight: z.string(),
     stack: z.array(z.string()),
     links: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
