@@ -6,7 +6,6 @@ import { ui } from '../../i18n/ui';
 import { allCvs } from '../../lib/cv';
 import ExternalLink from '../ExternalLink.astro';
 import Icon from '../Icon.astro';
-import SectionHead from '../SectionHead.astro';
 
 interface Props {
   locale: Locale;
@@ -18,12 +17,12 @@ const t = ui[locale];
 const cvs = allCvs();
 ---
 
-<section class="block contact-block" id="contact" aria-labelledby="h-contact">
+<section class="block contact" id="contact" data-shot="contact" aria-labelledby="h-contact">
   <div class="wrap">
-    <div class="contact">
-      <SectionHead heading={contact.heading} id="h-contact" />
+    <h2 id="h-contact">{contact.heading}</h2>
+    <div class="frame rise">
       <p>{contact.invitation}</p>
-      {contact.note && <p class="note">{contact.note}</p>}
+      {contact.note && <p>{contact.note}</p>}
       <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
       <div class="actions">
         <ExternalLink class="btn" href={site.github} locale={locale} icon={false}>
@@ -46,36 +45,30 @@ const cvs = allCvs();
     </div>
   </div>
 </section>
+<div class="ending" data-shot="ending"></div>
 
 <style>
-  .contact-block {
-    padding-bottom: clamp(4rem, 9vw, 7rem);
+  .wrap {
+    width: 100%;
   }
-  .contact :global(h2) {
-    font-size: clamp(2rem, 4.6vw, 3.25rem);
-    margin-bottom: 1.25rem;
-  }
-  .contact p {
-    font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
-    max-width: 38rem;
-    margin: 0 0 1.75rem;
-  }
-  .contact .note {
-    font-size: 0.9375rem;
-    color: var(--muted);
-    margin-top: -1rem;
+  .frame {
+    max-width: 50rem;
+    padding: clamp(1.4rem, 3.6vw, 2.6rem);
   }
   .mail {
     display: inline-block;
-    font: 700 clamp(1.25rem, 4.4vw, 2.5rem)/1.2 var(--sans);
-    letter-spacing: -0.03em;
+    margin-bottom: 1.4rem;
+    font-size: clamp(1.25rem, 3vw, 1.55rem);
     color: var(--accent);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.18em;
     overflow-wrap: anywhere;
-    margin-bottom: 2rem;
   }
-  .mail:hover {
-    text-decoration-thickness: 3px;
+  /* The last sunrise gets room only while the scene runs. */
+  :global(.scene) .contact {
+    display: grid;
+    align-items: center;
+    min-height: 100vh;
+  }
+  :global(.scene) .ending {
+    height: 80vh;
   }
 </style>

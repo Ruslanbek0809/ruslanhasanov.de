@@ -1,5 +1,4 @@
 ---
-import Icon from '../components/Icon.astro';
 import { pagePath } from '../i18n/routes';
 import { ui } from '../i18n/ui';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -9,17 +8,14 @@ const de = ui.de.notFound;
 ---
 
 <BaseLayout locale="en" title={en.title} description={en.description} noindex>
-  <section class="nf" aria-labelledby="nf-title">
+  <section data-shot="lost" aria-labelledby="nf-title">
     <div class="wrap">
       <p class="code" aria-hidden="true">404</p>
-      <h1 id="nf-title">{en.heading}</h1>
-      <p class="lead">{en.body}</p>
-      <p class="lead" lang="de">{de.body}</p>
+      <h1 id="nf-title" class="title">{en.heading}</h1>
+      <p>{en.body}</p>
+      <p lang="de">{de.body}</p>
       <div class="actions">
-        <a class="btn btn--primary" href={pagePath('home', 'en')}>
-          <Icon name="arrow-left" />
-          {en.homeButton}
-        </a>
+        <a class="btn btn--primary" href={pagePath('home', 'en')}>{en.homeButton}</a>
         <a class="btn" href={pagePath('home', 'de')} lang="de" hreflang="de">{en.otherLanguage}</a>
       </div>
     </div>
@@ -27,34 +23,31 @@ const de = ui.de.notFound;
 </BaseLayout>
 
 <style>
-  .nf {
-    min-height: calc(100vh - var(--header-h) - 6rem);
-    display: flex;
+  section {
+    min-height: calc(100vh - 9rem);
+    display: grid;
     align-items: center;
+    padding: 3rem 0;
   }
-  .nf .wrap {
+  .wrap {
     width: 100%;
-    padding-top: clamp(3rem, 8vw, 6rem);
-    padding-bottom: clamp(3rem, 8vw, 6rem);
+  }
+  p {
+    max-width: 30rem;
+    margin-bottom: 0.4rem;
   }
   .code {
-    font: 700 clamp(4rem, 14vw, 8rem)/1 var(--sans);
-    letter-spacing: -0.05em;
-    color: var(--muted);
-    margin: 0 0 1rem;
+    margin: 0 0 1.5rem;
+    font-size: clamp(7rem, 20vw, 13rem);
+    line-height: 0.75;
+    color: var(--ink);
   }
-  h1 {
-    font: 700 clamp(2rem, 5vw, 3rem)/1.1 var(--sans);
-    letter-spacing: -0.035em;
-    margin: 0 0 1rem;
+  .actions {
+    margin-top: 1.6rem;
   }
-  .lead {
-    font-size: 1.125rem;
-    max-width: 36rem;
-    margin: 0 0 0.5rem;
-  }
-  .lead[lang='de'] {
-    color: var(--muted);
-    margin-bottom: 2rem;
+  @media (max-width: 760px) {
+    section {
+      align-items: end;
+    }
   }
 </style>

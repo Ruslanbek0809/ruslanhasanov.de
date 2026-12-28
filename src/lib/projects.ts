@@ -31,8 +31,6 @@ export async function caseStudyPaths(locale: Locale) {
     props: {
       entry,
       next: projects[(i + 1) % projects.length],
-      index: i + 1,
-      total: projects.length,
     },
   }));
 }

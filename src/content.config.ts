@@ -19,11 +19,11 @@ const projects = defineCollection({
     description: z.string(),
     period: z.string(),
     context: z.string(),
-    badge: z.object({ label: z.string(), tone: z.enum(['progress', 'ok', 'neutral']) }),
+    badge: z.string(),
     summary: z.string(),
     tags: z.array(z.string()),
     figures: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
-    /** Result bars, `percent` of the reference (= 100). Shown on the card and the case-study page. */
+    /** Result bars, `percent` of the reference (= 100). On the case-study page, and on the card when `wide` is set. */
     chart: z
       .object({
         title: z.string(),

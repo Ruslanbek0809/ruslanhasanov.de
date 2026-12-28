@@ -24,28 +24,11 @@ const t = ui[locale].legal;
   alternates={pageAlternates(page)}
   noindex
 >
-  <div class="wrap legal">
-    <h1>{entry.data.title}</h1>
-    <div class="prose">
+  <div class="wrap page" data-shot="reading">
+    <h1 class="title">{entry.data.title}</h1>
+    <div class="card prose">
       <Content />
+      <p class="meta">{t.updated}: {entry.data.updated}</p>
     </div>
-    <p class="updated">{t.updated}: {entry.data.updated}</p>
   </div>
 </BaseLayout>
-
-<style>
-  .legal {
-    padding-top: clamp(2.5rem, 6vw, 4.5rem);
-    padding-bottom: clamp(3.5rem, 8vw, 6rem);
-  }
-  h1 {
-    font: 700 clamp(2.25rem, 5.5vw, 3.5rem)/1.06 var(--sans);
-    letter-spacing: -0.04em;
-    margin: 0 0 2.25rem;
-  }
-  .updated {
-    font-size: 0.875rem;
-    color: var(--muted);
-    margin: 3rem 0 0;
-  }
-</style>

@@ -1,0 +1,88 @@
+---
+import { home } from '../data';
+import type { Locale } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { primaryCv } from '../lib/cv';
+import Photo from './Photo.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { hero } = home[locale];
+const cv = primaryCv(locale);
+---
+
+<section class="hero" data-shot="hero" aria-labelledby="hero-name">
+  <div class="wrap">
+    <div class="frame">
+      <div>
+        <p class="kicker">{hero.availability} · {hero.location}</p>
+        <h1 id="hero-name">{hero.name}</h1>
+        <p class="role">{hero.role}</p>
+        <p class="pitch">{hero.pitch}</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#work">{hero.buttons.work}</a>
+          {cv && <a class="btn" href={cv} download>{ui[locale].downloadCv}</a>}
+          <a class="btn" href="#contact">{hero.buttons.contact}</a>
+        </div>
+        <p class="terms">{hero.terms}</p>
+      </div>
+      <Photo locale={locale} sizes="(max-width: 760px) 120px, 248px" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: calc(100vh - var(--header-h));
+    display: grid;
+    align-items: center;
+    padding: 2.5rem 0 7rem;
+  }
+  .hero > .wrap {
+    width: 100%;
+  }
+  .frame {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2rem clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
+    min-height: 29.5rem;
+    padding: clamp(1.4rem, 4vw, 3rem) clamp(1.4rem, 5vw, 4rem);
+  }
+  .pitch {
+    max-width: 40rem;
+    font-size: 1.45rem;
+    margin-bottom: 1.6rem;
+  }
+  .terms {
+    max-width: 40rem;
+    margin: 1.4rem 0 0;
+    font-size: 1.1rem;
+    color: var(--muted);
+  }
+  @media (max-width: 760px) {
+    .hero {
+      padding: 1.75rem 0 6rem;
+    }
+    .frame {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+      gap: 1.4rem;
+      padding: 1.15rem;
+    }
+    .frame > :global(.ph) {
+      order: -1;
+    }
+    .pitch {
+      font-size: 1.25rem;
+    }
+  }
+  @media (max-width: 480px) {
+    h1 {
+      font-size: clamp(2.6rem, 13.4vw, 3.4rem);
+    }
+  }
+</style>

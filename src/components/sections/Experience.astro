@@ -1,8 +1,6 @@
 ---
 import { home } from '../../data';
 import type { Locale } from '../../i18n/routes';
-import Icon from '../Icon.astro';
-import SectionHead from '../SectionHead.astro';
 
 interface Props {
   locale: Locale;
@@ -12,154 +10,58 @@ const { locale } = Astro.props;
 const { experience } = home[locale];
 ---
 
-<section class="block" id="experience" aria-labelledby="h-experience">
+<section class="block" id="experience" data-shot="experience" aria-labelledby="h-experience">
   <div class="wrap">
-    <SectionHead heading={experience.heading} id="h-experience" />
-    <p class="intro">{experience.intro}</p>
-    <ul class="rows">
+    <h2 id="h-experience">{experience.heading}</h2>
+    <ul class="grid grid--two">
       {
         experience.jobs.map((job) => (
-          <li>
-            <span class="who">
-              <strong>{job.name}</strong>
-              <span class="sub">{job.role}</span>
-            </span>
-            <span class="where">
-              {job.period}
-              <br />
-              {job.place}
-            </span>
+          <li class="card rise">
+            <p class="meta">{job.period} · {job.place}</p>
+            <h3>{job.name}</h3>
+            <p><b>{job.role}</b></p>
             <p>{job.text}</p>
           </li>
         ))
       }
     </ul>
 
-    <div class="lower">
-      <div>
-        <h3 class="sub-head">{experience.educationHeading}</h3>
-        <ul class="edu">
-          {
-            experience.education.map((e) => (
-              <li>
-                <span class="period">{e.period}</span>
-                <b>{e.degree}</b>
-                <span class="org">{e.school}</span>
-                <p>{e.details}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <div>
-        <h3 class="sub-head">{experience.awardsHeading}</h3>
-        <ul class="awards">
-          {
-            experience.awards.map((a) => (
-              <li class="award">
-                <Icon name="award" class="award-icon" />
-                <span>
-                  <b>{a.title}</b>
-                  <span class="period">{a.period}</span>
-                  <span class="detail">{a.detail}</span>
-                </span>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </div>
+    <h3 class="sub-head">{experience.educationHeading}</h3>
+    <ul class="grid">
+      {
+        experience.education.map((e) => (
+          <li class="card rise">
+            <p class="meta">{e.period}</p>
+            <h4>{e.degree}</h4>
+            <p class="meta">{e.school}</p>
+            <p>{e.details}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h3 class="sub-head">{experience.awardsHeading}</h3>
+    <ul class="grid grid--two">
+      {
+        experience.awards.map((a) => (
+          <li class="card rise">
+            <p class="meta">{a.period}</p>
+            <h4>{a.title}</h4>
+            <p>{a.detail}</p>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
 
 <style>
-  .intro {
-    font-size: 1.125rem;
-    max-width: 44rem;
-    margin: -1rem 0 2rem;
-  }
-  .org {
-    color: var(--muted);
-  }
-  .lower {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: 2.5rem clamp(2rem, 5vw, 4.5rem);
-    margin-top: 4rem;
-  }
-  .sub-head {
-    font-size: 1.1875rem;
-    margin: 0 0 0.5rem;
-  }
-  .edu {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .edu li {
-    padding: 1.1rem 0;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
-  }
-  .edu li:last-child {
-    border-bottom: 0;
-  }
-  .edu .period,
-  .award .period {
-    font-size: 0.875rem;
-    line-height: 1.6;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-  .edu b {
-    font-weight: 600;
-  }
-  .edu .org {
-    font-size: 0.9375rem;
-  }
-  .edu p {
-    margin: 0.4rem 0 0;
-    font-size: 0.9375rem;
-  }
-  .awards {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .award {
-    display: flex;
-    gap: 0.75rem;
-    align-items: flex-start;
-    padding: 1.1rem 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 0.9375rem;
-  }
-  .award:last-child {
-    border-bottom: 0;
-  }
-  .award > span {
-    display: flex;
-    flex-direction: column;
-  }
-  .award b {
-    font-weight: 600;
-  }
-  .award :global(.award-icon) {
-    width: 1.125rem;
-    height: 1.125rem;
-    color: var(--muted);
-    margin-top: 0.2rem;
-    flex: none;
-  }
-  .detail {
-    color: var(--muted);
-    margin-top: 0.25rem;
-  }
-  @media (max-width: 860px) {
-    .lower {
-      grid-template-columns: 1fr;
-    }
+  h4 {
+    margin: 0 0 0.6rem;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--ink);
+    text-wrap: balance;
   }
 </style>

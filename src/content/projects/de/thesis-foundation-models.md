@@ -7,7 +7,7 @@ tagline: Schlagen vortrainierte Prognosemodelle trainierte Baselines auf lücken
 description: "Fallstudie Masterarbeit: sechs vortrainierte Foundation Models für Zeitreihen gegen trainierte Baselines auf echten Smart-City-Sensordaten, Zero-Shot und feinabgestimmt."
 period: 09/2026 – 03/2027
 context: TU Ilmenau, Fachgebiet Datenbanken und Informationssysteme (Databases and Information Systems Group). Einzelarbeit. Noch keine Note.
-badge: { label: In Arbeit, tone: progress }
+badge: In Arbeit
 summary: "Ich vergleiche sechs vortrainierte Zeitreihenmodelle mit trainierten Baselines auf echten Sensordaten. Im vorläufigen Pilot senkte Chronos-2 den 24-h-Fehler gegenüber der saisonal-naiven Referenz um rund 29 %. Die Werte können sich noch ändern."
 tags: [Python, PyTorch, Chronos-2, FastAPI, Docker, HPC]
 figures:

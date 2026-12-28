@@ -2,7 +2,6 @@
 import { home } from '../../data';
 import type { Locale } from '../../i18n/routes';
 import ExternalLink from '../ExternalLink.astro';
-import SectionHead from '../SectionHead.astro';
 
 interface Props {
   locale: Locale;
@@ -12,51 +11,24 @@ const { locale } = Astro.props;
 const { openSource } = home[locale];
 ---
 
-<section class="block" id="open-source" aria-labelledby="h-open-source">
+<section class="block" id="open-source" data-shot="openSource" aria-labelledby="h-open-source">
   <div class="wrap">
-    <SectionHead heading={openSource.heading} id="h-open-source" />
-    <ul class="rows rows--os">
+    <h2 id="h-open-source">{openSource.heading}</h2>
+    <ul class="grid">
       {
         openSource.repos.map((repo) => (
-          <li>
-            <span class="who">
+          <li class="card rise">
+            <h3>
               <ExternalLink href={repo.url} locale={locale}>{repo.name}</ExternalLink>
-            </span>
-            <span class="where">
-              {repo.lang}
-              {repo.stars && (
-                <>
-                  <br />
-                  {repo.stars}
-                </>
-              )}
-            </span>
+            </h3>
             <p>{repo.text}</p>
+            <ul class="pills">
+              {repo.lang.split(', ').map((lang) => <li>{lang}</li>)}
+              {repo.stars && <li>{repo.stars}</li>}
+            </ul>
           </li>
         ))
       }
     </ul>
   </div>
 </section>
-
-<style>
-  .rows--os li {
-    padding: 0.9rem 0;
-  }
-  .rows--os :global(a) {
-    font-weight: 600;
-    color: var(--ink);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    overflow-wrap: anywhere;
-  }
-  .rows--os :global(a svg) {
-    color: var(--muted);
-  }
-  .rows--os :global(a:hover) {
-    color: var(--accent);
-    text-decoration: underline;
-  }
-</style>

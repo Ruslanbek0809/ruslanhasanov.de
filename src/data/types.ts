@@ -1,20 +1,5 @@
 /** Shape of the home page copy. Both locales implement it, so a missing field is a type error. */
 
-export interface Fact {
-  label: string;
-  /** Text in the key-facts card (Hero 1 and 2). */
-  value: string;
-  /** Short value and small print in the spec strip (Hero 3). */
-  stripValue: string;
-  stripDetail: string;
-}
-
-export interface SectionHead {
-  /** Lower-case label after the section number, e.g. "01 / highlights". */
-  eyebrow: string;
-  heading: string;
-}
-
 export interface HomeContent {
   seo: { title: string; description: string };
   hero: {
@@ -23,45 +8,46 @@ export interface HomeContent {
     pitch: string;
     availability: string;
     buttons: { work: string; contact: string };
-    facts: {
-      heading: string;
-      /** Month the facts were last checked, shown in the card header. */
-      asOf: string;
-      status: Fact & { stripLabel: string; detail: string };
-      location: Fact;
-      thesis: Fact;
-      funding: Fact;
-    };
+    location: string;
+    /** Kind of work and place, in one line. */
+    terms: string;
   };
-  highlights: SectionHead & {
+  highlights: {
+    heading: string;
     items: {
-      index: string;
       value: string;
       caption: string;
     }[];
   };
-  work: SectionHead;
-  about: SectionHead & {
+  work: { heading: string };
+  about: {
+    heading: string;
     paragraphs: string[];
-    now: { label: string; text: string[] };
+    /** Cities of the route on the globe, in order. */
+    route: { id: 'ashgabat' | 'budapest' | 'ilmenau' | 'bremerhaven'; city: string; country: string }[];
+    /** Shown while the globe has real day and night. */
+    liveNote: string;
   };
-  experience: SectionHead & {
-    intro: string;
+  experience: {
+    heading: string;
     jobs: { name: string; role: string; period: string; place: string; text: string }[];
     educationHeading: string;
     education: { degree: string; school: string; period: string; details: string }[];
     awardsHeading: string;
     awards: { title: string; detail: string; period: string }[];
   };
-  openSource: SectionHead & {
+  openSource: {
+    heading: string;
     repos: { name: string; url: string; stars?: string; lang: string; text: string }[];
   };
-  skills: SectionHead & {
+  skills: {
+    heading: string;
     groups: { title: string; items: string[] }[];
     languagesHeading: string;
     languages: { name: string; level: string }[];
   };
-  contact: SectionHead & {
+  contact: {
+    heading: string;
     invitation: string;
     note?: string;
   };

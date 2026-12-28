@@ -8,14 +8,13 @@ interface Props {
   locale: Locale;
   /** Rendered width in CSS, used for the responsive `sizes` hint. */
   sizes: string;
-  class?: string;
   loading?: 'eager' | 'lazy';
 }
 
-const { locale, sizes, class: className, loading = 'eager' } = Astro.props;
+const { locale, sizes, loading = 'eager' } = Astro.props;
 ---
 
-<figure class:list={['ph', className]}>
+<figure class="ph">
   <Image
     src={profile}
     alt={ui[locale].photoAlt}
@@ -28,3 +27,25 @@ const { locale, sizes, class: className, loading = 'eager' } = Astro.props;
   />
 </figure>
 
+<style>
+  .ph {
+    margin: 0;
+    width: clamp(9rem, 20vw, 15.5rem);
+    border-radius: 50%;
+    border: 8px solid color-mix(in srgb, var(--accent) 16%, var(--solid));
+    overflow: hidden;
+  }
+  .ph :global(img) {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 24%;
+    filter: grayscale(1) contrast(1.05) brightness(0.94);
+  }
+  @media (max-width: 760px) {
+    .ph {
+      width: 7.5rem;
+      border-width: 5px;
+    }
+  }
+</style>

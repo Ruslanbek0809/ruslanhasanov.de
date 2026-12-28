@@ -6,7 +6,7 @@ tagline: Can a general-purpose LLM predict the next sensor value?
 description: "Research project case study: a FastAPI microservice that forecasts IoT sensor data with LLMs, evaluated with 4 LLMs in 192 experiments."
 period: 10/2025 – 03/2026
 context: TU Ilmenau, SensBee smart-city platform. Grade 1.3.
-badge: { label: Grade 1.3, tone: ok }
+badge: Grade 1.3
 summary: "A FastAPI service that forecasts IoT sensor data with LLMs. I ran 192 experiments with 4 LLMs. General-purpose LLMs gave unreliable forecasts on numeric sensor data."
 tags: [Python, FastAPI, LLMs]
 flow: [Fetch, Resample, Normalize, Serialize, LLM, Filter / aggregate]

@@ -1,6 +1,7 @@
 ---
 import '../styles/fonts.css';
 import '../styles/global.css';
+import font from '../assets/fonts/vt323-latin.woff2?url';
 import { site } from '../config/site';
 import { absoluteUrl, locales, type Alternates, type Locale } from '../i18n/routes';
 import { ui } from '../i18n/ui';
@@ -43,12 +44,19 @@ const headerAlternates: Alternates = alternates ?? { en: '/', de: '/de/' };
     {alternates && !noindex && <link rel="alternate" hreflang="x-default" href={absoluteUrl(alternates.en)} />}
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#06070a" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#dcedfb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#070b16" media="(prefers-color-scheme: dark)" />
     <script is:inline>
+      // The colour of the browser's own bar follows the chosen theme, not only the device.
+      window.paintBrowserBar = (theme) =>
+        document.querySelectorAll('meta[name="theme-color"]').forEach((m) => (m.content = theme === 'light' ? '#dcedfb' : '#070b16'));
       try {
         const t = localStorage.getItem('theme');
-        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.dataset.theme = t;
+          window.paintBrowserBar(t);
+        }
       } catch {}
     </script>
     <meta name="author" content={site.name} />
@@ -73,11 +81,15 @@ const headerAlternates: Alternates = alternates ?? { en: '/', de: '/de/' };
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
     <a class="skip" href="#main">{t.skipLink}</a>
     <Header locale={locale} alternates={headerAlternates} />
     <main id="main">
       <slot />
     </main>
     <Footer locale={locale} />
+    <script>
+      import '../scripts/page';
+    </script>
   </body>
 </html>

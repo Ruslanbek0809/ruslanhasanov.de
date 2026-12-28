@@ -6,7 +6,7 @@ tagline: Ein LLM-Agent schreibt SystemVerilog-Testbenches, drei weitere Agenten 
 description: "Fallstudie Gruppenprojekt: ein Python-LLM-Agent (LangGraph, Tool Use), der SystemVerilog-Testbenches schreibt, geprüft von drei Subagenten per Mehrheitsvotum."
 period: 04/2026 – 08/2026
 context: "TU Ilmenau, Team aus 3 Personen. Ich habe an allen Teilen des Agenten mitgearbeitet: Entwurf, Implementierung und Evaluation."
-badge: { label: Team aus 3, tone: neutral }
+badge: Team aus 3
 summary: "Python-LLM-Agent (LangGraph, Tool Use), der SystemVerilog-Testbenches schreibt. Drei Prüf-Subagenten entscheiden per Mehrheitsvotum. Wir haben gemessen, wie viele eingebaute Fehler (Mutanten) die Testbenches auf VerilogEval-Designs finden."
 tags: [Python, LangGraph, SystemVerilog]
 flow: [Agent schreibt Testbench, 3 Prüfer stimmen ab, Mutation Testing]

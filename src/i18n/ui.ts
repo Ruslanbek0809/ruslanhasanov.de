@@ -12,14 +12,11 @@ export interface UiStrings {
   downloadCv: string;
   cvLabels: { en: string; de: string };
   opensInNewTab: string;
-  footer: { imprint: string; privacy: string; legalNav: string; socialNav: string };
-  keyFacts: string;
-  keyFigures: string;
+  footer: { imprint: string; privacy: string; legalNav: string; socialNav: string; credit: string };
   photoAlt: string;
   ogImageAlt: string;
   homeLink: string;
   caseStudy: {
-    eyebrow: string;
     back: string;
     next: string;
     period: string;
@@ -55,14 +52,11 @@ export const ui: Record<Locale, UiStrings> = {
     downloadCv: 'Download CV',
     cvLabels: { en: 'Download CV (English, PDF)', de: 'Download CV (German, PDF)' },
     opensInNewTab: 'opens in a new tab',
-    footer: { imprint: 'Imprint', privacy: 'Privacy', legalNav: 'Legal', socialNav: 'Profiles' },
-    keyFacts: 'Key facts',
-    keyFigures: 'Key figures',
+    footer: { imprint: 'Imprint', privacy: 'Privacy', legalNav: 'Legal', socialNav: 'Profiles', credit: 'Earth made from NASA Blue Marble and Black Marble maps' },
     photoAlt: 'Portrait of Ruslan Hasanov',
     ogImageAlt: 'Ruslan Hasanov, AI/ML engineer',
     homeLink: 'Ruslan Hasanov, home',
     caseStudy: {
-      eyebrow: 'case study',
       back: 'All work',
       next: 'Next project',
       period: 'Period',
@@ -100,14 +94,11 @@ export const ui: Record<Locale, UiStrings> = {
       de: 'Lebenslauf herunterladen (Deutsch, PDF)',
     },
     opensInNewTab: 'öffnet in neuem Tab',
-    footer: { imprint: 'Impressum', privacy: 'Datenschutz', legalNav: 'Rechtliches', socialNav: 'Profile' },
-    keyFacts: 'Eckdaten',
-    keyFigures: 'Kennzahlen',
+    footer: { imprint: 'Impressum', privacy: 'Datenschutz', legalNav: 'Rechtliches', socialNav: 'Profile', credit: 'Erde aus NASA-Karten (Blue Marble, Black Marble)' },
     photoAlt: 'Porträt von Ruslan Hasanov',
     ogImageAlt: 'Ruslan Hasanov, KI-/ML-Ingenieur',
     homeLink: 'Ruslan Hasanov, Startseite',
     caseStudy: {
-      eyebrow: 'Fallstudie',
       back: 'Alle Projekte',
       next: 'Nächstes Projekt',
       period: 'Zeitraum',

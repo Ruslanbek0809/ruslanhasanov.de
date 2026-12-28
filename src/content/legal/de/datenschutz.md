@@ -41,7 +41,7 @@ Diese Website setzt keine Cookies. Wenn Sie die Schaltfläche für das helle ode
 
 ## 5. Schriftarten
 
-Die Schriftart (Sora) liegt auf demselben Server wie diese Website. Beim Laden der Seite wird keine Verbindung zu Google Fonts oder anderen Drittanbietern aufgebaut.
+Die Schriftart (VT323) liegt auf demselben Server wie diese Website. Beim Laden der Seite wird keine Verbindung zu Google Fonts oder anderen Drittanbietern aufgebaut.
 
 ## 6. Kontakt per E-Mail
 

@@ -62,6 +62,11 @@ function check(ref, fromFile) {
   }
 }
 
+const licence = join(dist, 'VT323-OFL.txt');
+if (!existsSync(licence) || !readFileSync(licence).equals(readFileSync(join(dist, '../public/VT323-OFL.txt')))) {
+  problems.push('Missing or changed VT323 licence in dist/');
+}
+
 for (const file of htmlFiles) {
   const html = readFileSync(file, 'utf8');
   for (const m of html.matchAll(/\s(?:href|src|content)="([^"]*)"/g)) {

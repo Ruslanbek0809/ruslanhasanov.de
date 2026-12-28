@@ -14,76 +14,44 @@ const home: HomeContent = {
       'AI/ML engineer who ships. I work on time-series forecasting and LLM agents.',
     availability: 'Available now',
     buttons: { work: 'View work', contact: 'Get in touch' },
-    facts: {
-      heading: 'Key facts',
-      asOf: '11/2026',
-      status: {
-        label: 'Status',
-        stripLabel: 'Availability',
-        value: 'Available now',
-        detail: 'part-time or full-time (working student possible) · remote or on site in the Bremerhaven–Bremen area',
-        stripValue: 'Available now',
-        stripDetail: 'part-time or full-time (working student possible) · remote or on site in the Bremerhaven–Bremen area',
-      },
-      location: {
-        label: 'Location',
-        value: 'Bremerhaven, Germany',
-        stripValue: 'Bremerhaven',
-        stripDetail: 'Germany',
-      },
-      thesis: {
-        label: 'Thesis',
-        value: "Master's thesis until 03/2027",
-        stripValue: 'until 03/2027',
-        stripDetail: 'TU Ilmenau',
-      },
-      funding: {
-        label: 'Funding',
-        value: 'Full DAAD scholarship',
-        stripValue: 'DAAD',
-        stripDetail: 'full scholarship',
-      },
-    },
+    location: 'Bremerhaven, Germany',
+    terms: 'Part-time or full-time (working student possible) · remote or on site in the Bremerhaven–Bremen area',
   },
 
   highlights: {
-    eyebrow: 'highlights',
     heading: 'Highlights',
     items: [
-      { index: '[models]', value: '6', caption: 'pretrained time-series models in my thesis' },
+      { value: '6', caption: 'pretrained time-series models in my thesis' },
       {
-        index: '[forecast error]',
         value: '29 %',
         caption: 'lower 24-hour error than the seasonal-naive reference (preliminary pilot)',
       },
-      { index: '[experiments]', value: '192', caption: 'LLM forecasting experiments' },
-      { index: '[scale]', value: '55,000+', caption: 'app downloads' },
+      { value: '192', caption: 'LLM forecasting experiments' },
+      { value: '55,000+', caption: 'app downloads' },
     ],
   },
 
-  work: { eyebrow: 'work', heading: 'Featured work' },
+  work: { heading: 'Featured work' },
 
   about: {
-    eyebrow: 'about',
     heading: 'About',
     paragraphs: [
       'I am Ruslan. For four years I built mobile apps for companies in Turkmenistan and Hungary. Then I came to Germany for a master’s on a full DAAD scholarship, and now I work on machine learning, mostly forecasting and LLM agents.',
       'I study Computer and Systems Engineering at TU Ilmenau and live in Bremerhaven. My coursework is done (90 CP, average grade 2.1), and I am writing my thesis until March 2027.',
       'In my research project I tested if general-purpose LLMs can forecast sensor data. They could not do it reliably. That is how I got to my thesis topic: pretrained models built only for time series, tested on real smart-city sensor data.',
     ],
-    now: {
-      label: 'Currently',
-      text: [
-        "Master's thesis at TU Ilmenau, 09/2026 – 03/2027.",
-        'Databases and Information Systems Group.',
-      ],
-    },
+    route: [
+      { id: 'ashgabat', city: 'Ashgabat', country: 'Turkmenistan' },
+      { id: 'budapest', city: 'Budapest', country: 'Hungary' },
+      { id: 'ilmenau', city: 'Ilmenau', country: 'Germany' },
+      { id: 'bremerhaven', city: 'Bremerhaven', country: 'Germany' },
+    ],
+    liveNote: 'Day and night on this globe are live.',
+
   },
 
   experience: {
-    eyebrow: 'experience',
     heading: 'Experience & education',
-    intro: 'Before my master’s, I spent four years building mobile apps, mostly in Flutter.',
     jobs: [
       {
         name: 'Flipgoo',
@@ -154,7 +122,6 @@ const home: HomeContent = {
   },
 
   openSource: {
-    eyebrow: 'open source',
     heading: 'Open source',
     repos: [
       {
@@ -206,7 +173,6 @@ const home: HomeContent = {
   },
 
   skills: {
-    eyebrow: 'skills',
     heading: 'Skills & languages',
     groups: [
       {
@@ -253,7 +219,6 @@ const home: HomeContent = {
   },
 
   contact: {
-    eyebrow: 'contact',
     heading: 'Get in touch',
     invitation:
       'I am available now, part-time or full-time, remote or in the Bremerhaven–Bremen area. If you work on forecasting, LLM agents or ML in general, I would be glad to hear from you.',

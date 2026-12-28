@@ -7,7 +7,7 @@ tagline: Do pretrained forecasting models beat trained baselines on messy city s
 description: "Master's thesis case study: six pretrained time-series foundation models against trained baselines on real smart-city sensor data, zero-shot and fine-tuned."
 period: 09/2026 – 03/2027
 context: TU Ilmenau, Databases and Information Systems Group. Individual thesis. No grade yet.
-badge: { label: In progress, tone: progress }
+badge: In progress
 summary: "I compare six pretrained time-series models with trained baselines on real sensor data. In a preliminary pilot, Chronos-2 cut the 24-hour error by about 29 % against the seasonal-naive reference. The numbers can change."
 tags: [Python, PyTorch, Chronos-2, FastAPI, Docker, HPC]
 figures:

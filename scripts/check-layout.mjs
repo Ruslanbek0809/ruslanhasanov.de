@@ -3,17 +3,17 @@
 // its theme button or runs past the page margin.
 // Run after `npm run build`. Set CHROME to the browser binary if it is not at the default macOS location.
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
-import { dirname, extname, join, relative, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { serveDist } from './serve-dist.mjs';
 
 const dist = resolve(dirname(fileURLToPath(import.meta.url)), '../dist');
 const chrome = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const widths = [320, 360, 375, 390, 412, 600, 768, 821, 881, 900, 960, 961, 1024, 1100, 1280];
-const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' };
-
 const pages = readdirSync(dist, { recursive: true })
   .filter((f) => f.endsWith('.html'))
   .map((f) => '/' + relative(dist, join(dist, f)).replace(/index\.html$/, ''));
@@ -64,21 +64,14 @@ async function measure(pages, widths) {
   document.body.append(result);
 }
 
+const serve = serveDist(dist);
 const server = createServer((req, res) => {
-  const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-  if (path === '/__measure') {
+  if (req.url === '/__measure') {
     res.setHeader('content-type', 'text/html');
     res.end(`<body><script>(${measure})(${JSON.stringify(pages)}, ${JSON.stringify(widths)})</script>`);
     return;
   }
-  const file = join(dist, path.endsWith('/') ? `${path}index.html` : path);
-  if (!existsSync(file) || !statSync(file).isFile()) {
-    res.statusCode = 404;
-    res.end();
-    return;
-  }
-  res.setHeader('content-type', types[extname(file)] ?? 'application/octet-stream');
-  res.end(readFileSync(file));
+  serve(req, res);
 });
 await new Promise((done) => server.listen(0, '127.0.0.1', done));
 

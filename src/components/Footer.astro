@@ -28,35 +28,32 @@ const year = new Date().getFullYear();
         <li><ExternalLink href={site.linkedin} locale={locale} icon={false}>LinkedIn</ExternalLink></li>
       </ul>
     </nav>
+    <p>{t.footer.credit}</p>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    padding: 1.75rem 0 2.5rem;
+    position: relative;
+    padding: 1.5rem 0;
+    background: var(--panel);
     border-top: 1px solid var(--line);
-    font: 400 0.875rem/1.6 var(--sans);
+    font-size: 1.1rem;
     color: var(--muted);
   }
-  .wrap {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.75rem 2rem;
-  }
+  .wrap,
   ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
+    gap: 0.4rem 1.5rem;
   }
-  .site-footer :global(a) {
-    text-decoration: none;
+  .wrap {
+    justify-content: space-between;
+  }
+  p {
+    margin: 0;
   }
   .site-footer :global(a:hover) {
     color: var(--ink);
-    text-decoration: underline;
   }
 </style>

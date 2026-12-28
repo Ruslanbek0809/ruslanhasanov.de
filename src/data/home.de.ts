@@ -14,76 +14,44 @@ const home: HomeContent = {
       'KI-/ML-Ingenieur, der liefert. Ich arbeite an Zeitreihenprognosen und LLM-Agenten.',
     availability: 'Ab sofort verfügbar',
     buttons: { work: 'Projekte ansehen', contact: 'Kontakt aufnehmen' },
-    facts: {
-      heading: 'Eckdaten',
-      asOf: '11/2026',
-      status: {
-        label: 'Status',
-        stripLabel: 'Verfügbarkeit',
-        value: 'Ab sofort verfügbar',
-        detail: 'Teilzeit oder Vollzeit (auch als Werkstudent) · remote oder vor Ort im Raum Bremerhaven–Bremen',
-        stripValue: 'Ab sofort verfügbar',
-        stripDetail: 'Teilzeit oder Vollzeit (auch als Werkstudent) · remote oder vor Ort im Raum Bremerhaven–Bremen',
-      },
-      location: {
-        label: 'Standort',
-        value: 'Bremerhaven, Deutschland',
-        stripValue: 'Bremerhaven',
-        stripDetail: 'Deutschland',
-      },
-      thesis: {
-        label: 'Masterarbeit',
-        value: 'Masterarbeit bis 03/2027',
-        stripValue: 'bis 03/2027',
-        stripDetail: 'TU Ilmenau',
-      },
-      funding: {
-        label: 'Förderung',
-        value: 'DAAD-Vollstipendium',
-        stripValue: 'DAAD',
-        stripDetail: 'Vollstipendium',
-      },
-    },
+    location: 'Bremerhaven, Deutschland',
+    terms: 'Teilzeit oder Vollzeit (auch als Werkstudent) · remote oder vor Ort im Raum Bremerhaven–Bremen',
   },
 
   highlights: {
-    eyebrow: 'kennzahlen',
     heading: 'Kennzahlen',
     items: [
-      { index: '[Modelle]', value: '6', caption: 'vortrainierte Zeitreihenmodelle in der Masterarbeit' },
+      { value: '6', caption: 'vortrainierte Zeitreihenmodelle in der Masterarbeit' },
       {
-        index: '[Prognosefehler]',
         value: '29 %',
         caption: 'geringerer 24-h-Fehler als die saisonal-naive Referenz (vorläufiger Pilot)',
       },
-      { index: '[Experimente]', value: '192', caption: 'LLM-Prognose\u00adexperimente' },
-      { index: '[Reichweite]', value: '55.000+', caption: 'App-Downloads' },
+      { value: '192', caption: 'LLM-Prognose\u00adexperimente' },
+      { value: '55.000+', caption: 'App-Downloads' },
     ],
   },
 
-  work: { eyebrow: 'projekte', heading: 'Ausgewählte Projekte' },
+  work: { heading: 'Ausgewählte Projekte' },
 
   about: {
-    eyebrow: 'über mich',
     heading: 'Über mich',
     paragraphs: [
       'Ich bin Ruslan. Vier Jahre lang habe ich mobile Apps für Firmen in Turkmenistan und Ungarn entwickelt. Dann bin ich mit einem DAAD-Vollstipendium für den Master nach Deutschland gekommen. Heute arbeite ich an maschinellem Lernen, vor allem an Prognosen und LLM-Agenten.',
       'Ich studiere Computer and Systems Engineering an der TU Ilmenau und wohne in Bremerhaven. Alle Module sind abgeschlossen (90 CP, Durchschnitt 2,1). Die Masterarbeit schreibe ich bis März 2027.',
       'Im Forschungsprojekt habe ich getestet, ob allgemeine LLMs Sensordaten vorhersagen können. Zuverlässig ging das nicht. So kam ich zum Thema meiner Masterarbeit: vortrainierte Modelle, die nur für Zeitreihen gebaut sind, getestet auf echten Sensordaten einer Smart City.',
     ],
-    now: {
-      label: 'Aktuell',
-      text: [
-        'Masterarbeit an der TU Ilmenau, 09/2026 – 03/2027.',
-        'Fachgebiet Datenbanken und Informationssysteme.',
-      ],
-    },
+    route: [
+      { id: 'ashgabat', city: 'Ashgabat', country: 'Turkmenistan' },
+      { id: 'budapest', city: 'Budapest', country: 'Ungarn' },
+      { id: 'ilmenau', city: 'Ilmenau', country: 'Deutschland' },
+      { id: 'bremerhaven', city: 'Bremerhaven', country: 'Deutschland' },
+    ],
+    liveNote: 'Tag und Nacht auf diesem Globus sind live.',
+
   },
 
   experience: {
-    eyebrow: 'werdegang',
     heading: 'Werdegang & Ausbildung',
-    intro: 'Vor dem Master habe ich vier Jahre lang mobile Apps entwickelt, meist mit Flutter.',
     jobs: [
       {
         name: 'Flipgoo',
@@ -154,7 +122,6 @@ const home: HomeContent = {
   },
 
   openSource: {
-    eyebrow: 'open source',
     heading: 'Open Source',
     repos: [
       {
@@ -206,7 +173,6 @@ const home: HomeContent = {
   },
 
   skills: {
-    eyebrow: 'kenntnisse',
     heading: 'Kenntnisse & Sprachen',
     groups: [
       {
@@ -253,7 +219,6 @@ const home: HomeContent = {
   },
 
   contact: {
-    eyebrow: 'kontakt',
     heading: 'Kontakt aufnehmen',
     invitation:
       'Ich bin ab sofort verfügbar, in Teil- oder Vollzeit, remote oder im Raum Bremerhaven–Bremen. Wenn Sie an Prognosen, LLM-Agenten oder anderen ML-Themen arbeiten, freue ich mich über Ihre Nachricht.',

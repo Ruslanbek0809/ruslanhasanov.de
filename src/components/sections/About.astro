@@ -1,9 +1,6 @@
 ---
-import { showPhotoInAbout } from '../../config/site';
 import { home } from '../../data';
 import type { Locale } from '../../i18n/routes';
-import Photo from '../Photo.astro';
-import SectionHead from '../SectionHead.astro';
 
 interface Props {
   locale: Locale;
@@ -11,93 +8,120 @@ interface Props {
 
 const { locale } = Astro.props;
 const { about } = home[locale];
+/** Side of each label on the globe, as a CSS translation from the city's point. */
+const sides = { ashgabat: '12px, -50%', budapest: '12px, -20%', ilmenau: 'calc(-100% - 12px), 10%', bremerhaven: 'calc(-100% - 12px), -90%' };
 ---
 
-<section class="block" id="about" aria-labelledby="h-about">
-  <div class="wrap">
-    {
-      showPhotoInAbout ? (
-        <div class="head-row">
-          <Photo locale={locale} class="about-photo" sizes="(max-width: 760px) 88px, 152px" loading="lazy" />
-          <div>
-            <SectionHead heading={about.heading} id="h-about" />
-          </div>
-        </div>
-      ) : (
-        <SectionHead heading={about.heading} id="h-about" />
-      )
-    }
-    <div class="about">
+<section class="block about" id="about" data-shot="about" data-route aria-labelledby="h-about">
+  <div class="stick">
+    <div class="wrap">
       <div class="text">
-        {about.paragraphs.map((p) => <p>{p}</p>)}
-      </div>
-      <div class="now">
-        <p class="now-label">{about.now.label}</p>
-        {about.now.text.map((p) => <p>{p}</p>)}
+        <h2 id="h-about">{about.heading}</h2>
+        <div class="frame rise">
+          {about.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+        <ol>
+          {about.route.map((stop) => <li data-stop={stop.id}>{stop.city}, {stop.country}</li>)}
+        </ol>
+        <p class="live">{about.liveNote}</p>
       </div>
     </div>
   </div>
 </section>
+{about.route.map((stop) => <span class="city" data-city={stop.id} data-side={sides[stop.id]} aria-hidden="true">{stop.city}</span>)}
 
 <style>
-  .head-row {
-    display: flex;
-    align-items: flex-end;
-    gap: 1.25rem 2rem;
-    margin-bottom: 2rem;
+  .wrap {
+    width: 100%;
   }
-  .head-row :global(.about-photo) {
-    width: 8rem;
-    height: 8rem;
+  .text {
+    max-width: 31rem;
   }
-  .head-row :global(h2) {
-    margin-bottom: 0;
+  .frame {
+    padding: clamp(1.25rem, 2.6vw, 1.9rem);
   }
-  .about {
-    display: grid;
-    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-    gap: 2rem clamp(2rem, 6vw, 6rem);
-    align-items: start;
-  }
-  .text p {
-    margin: 0 0 1.25rem;
-    font-size: clamp(1.125rem, 1.8vw, 1.3125rem);
-    line-height: 1.65;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-    max-width: 40rem;
-  }
-  .text p:last-child {
-    margin-bottom: 0;
-  }
-  .now {
-    padding-top: 0.5rem;
-  }
-  .now-label {
-    font-weight: 600;
-    color: var(--accent);
-  }
-  .now p {
-    font-size: 0.9375rem;
+  .frame p:last-child {
     margin: 0;
   }
-  .now p + p {
-    margin-top: 0.5rem;
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.5rem;
+    margin-top: 1.4rem;
+    line-height: 1.2;
+    color: light-dark(var(--text), var(--muted));
+    text-shadow: 0 0 8px var(--sky), 0 0 3px var(--sky);
   }
-  @media (max-width: 760px) {
-    .about {
-      grid-template-columns: 1fr;
+  li::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 0.5rem;
+    vertical-align: 0.12em;
+    background: var(--accent);
+    transition: background-color 0.3s;
+  }
+  li.on {
+    color: var(--ink);
+  }
+  :global(.scene) li:not(.on)::before {
+    background: var(--line);
+  }
+  .live {
+    display: none;
+    margin: 0.6rem 0 0;
+    font-size: 1.1rem;
+    color: var(--muted);
+    text-shadow: 0 0 8px var(--sky), 0 0 3px var(--sky);
+  }
+  :global(.live-globe) .live {
+    display: block;
+  }
+
+  /* City names on the globe; the scene moves them. */
+  .city {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    padding: 0.2rem 0.45rem;
+    line-height: 1;
+    color: #fff;
+    background: rgb(8 12 23 / 0.88);
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  /* With the scene running, the text stays while the route is drawn next to it. */
+  :global(.scene) .about {
+    height: 210vh;
+    padding: 0;
+  }
+  :global(.scene) .stick {
+    position: sticky;
+    top: var(--header-h);
+    display: grid;
+    align-items: center;
+    min-height: calc(100vh - var(--header-h));
+    padding: 1rem 0;
+  }
+  @media (max-height: 820px) {
+    .text h2 {
+      margin-bottom: 1rem;
     }
-    .now {
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--line);
+    .frame {
+      font-size: 1.1rem;
     }
-    .head-row {
-      align-items: center;
-    }
-    .head-row :global(.about-photo) {
-      width: 5rem;
-      height: 5rem;
-    }
+  }
+  /* On narrow or portrait screens the globe comes first, then the text. */
+  :global(.scene) .about.stacked {
+    height: auto;
+    padding: 72vh 0 3rem;
+  }
+  :global(.scene) .stacked .stick {
+    position: static;
+    min-height: 0;
   }
 </style>

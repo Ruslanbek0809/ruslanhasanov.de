@@ -43,7 +43,7 @@ This website sets no cookies. If you use the light/dark button in the header, yo
 
 ## 5. Fonts
 
-The font (Sora) is served from the same server as this website. Loading a page does not connect to Google Fonts or any other third party.
+The font (VT323) is served from the same server as this website. Loading a page does not connect to Google Fonts or any other third party.
 
 ## 6. Contact by email
 
