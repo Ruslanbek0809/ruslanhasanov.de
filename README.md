@@ -1,99 +1,113 @@
 # ruslanhasanov.de
 
-Personal portfolio of Ruslan Hasanov. Static site built with [Astro](https://astro.build), plain CSS, no client-side framework. English at `/`, German at `/de/`.
+[![The website: a sunrise over Europe at night, the route from Ashgabat to Bremerhaven, and the day theme](.github/media/film.webp)](https://ruslanhasanov.de)
 
-## Run locally
+This repository contains the English and German versions of my portfolio at [ruslanhasanov.de](https://ruslanhasanov.de).
 
-Needs Node 22.23.4 or newer (developed on Node 26).
+When you open the site in the night theme, the sun rises over Europe. As you scroll, the camera moves to the daylight side of the Earth and back to Europe. The line on the globe traces my route from Ashgabat through Budapest and Ilmenau to Bremerhaven. You see the sunrise again when you reach the contact section. In the day theme the view is from above the clouds.
+
+| Night | Day |
+| --- | --- |
+| ![Start page at night](.github/media/hero-night.webp) | ![Start page by day](.github/media/hero-day.webp) |
+| ![About section with the route, half of the globe in the dark](.github/media/about-night.webp) | ![About section with the route, by day](.github/media/about-day.webp) |
+
+The sunrise at the top of the page is part of the animation. In the About section of the night theme, the position of the sun depends on when you open the page. I use the date and time to calculate where day ends and night begins. If it is dark in Bremerhaven when you visit the site, you will find Bremerhaven on the dark side of the globe.
+
+I built the site with [Astro](https://astro.build) and plain CSS. I use WebGL2 directly to draw the Earth from NASA maps, without a 3D library. The browser loads everything from the site itself. There are no cookies or analytics.
+
+## Run it
+
+You need Node 22.23.4 or newer. I use Node 26.
 
 ```sh
-npm ci            # install the exact versions from package-lock.json
-npm run dev       # dev server at http://localhost:4321
+npm ci            # exact versions from package-lock.json
+npm run dev       # http://localhost:4321
 ```
 
-## Build
+## Build and check
 
 ```sh
-npm run check        # type and template diagnostics (astro check)
-npm run build        # static output in dist/
-npm run preview      # serve dist/ locally
-npm run check:links  # after a build: every internal link must resolve
-npm run check:layout # after a build: no sideways scrolling, header on one row (needs Chrome)
-npm run check:browser # after a build: privacy, search tags, header, background scene (needs Chrome)
+npm run check         # types and templates
+npm run build         # writes the site to dist/
+npm run preview       # serves dist/ on your machine
+npm run check:links   # every internal link has to lead somewhere
+npm run check:layout  # no sideways scrolling, header stays on one row
+npm run check:browser # privacy, search tags, header, background scene
 ```
 
-Both Chrome checks serve only the built files on 127.0.0.1. Run the file handler test separately with `node --test scripts/serve-dist.test.mjs`. The browser check derives expected project routes from English Markdown filenames. The build checks that German filenames match.
+Run the three `check:` commands after a build. The last two open Chrome and serve the files from the build on 127.0.0.1 only. Both use the same small file server. `check:browser` also tests the server. To run that test on its own, use `node --test scripts/serve-dist.test.mjs`.
 
-The npm scripts set `ASTRO_TELEMETRY_DISABLED=1`, so Astro sends no usage data.
+The npm scripts turn Astro's telemetry off.
 
-## Where the text lives
+## Change the text
 
-Editing text never means touching components.
+To correct a sentence, edit the file for the language in question. The text is kept separately from the components.
 
 | What | English | German |
 | --- | --- | --- |
-| Home page (hero, highlights, experience, open source, about, skills, contact, SEO title/description) | `src/data/home.en.ts` | `src/data/home.de.ts` |
-| Case studies (one Markdown file per project) | `src/content/projects/en/*.md` | `src/content/projects/de/*.md` |
-| Imprint / privacy policy | `src/content/legal/en/*.md` | `src/content/legal/de/*.md` |
-| Interface strings (navigation, buttons, labels, 404) | `src/i18n/ui.ts` (`en`) | `src/i18n/ui.ts` (`de`) |
-| Email, GitHub, LinkedIn, CV paths | `src/config/site.ts` | (shared) |
+| Home page | `src/data/home.en.ts` | `src/data/home.de.ts` |
+| Case studies | `src/content/projects/en/*.md` | `src/content/projects/de/*.md` |
+| Imprint and privacy | `src/content/legal/en/*.md` | `src/content/legal/de/*.md` |
+| Buttons, labels, 404 | `src/i18n/ui.ts` (`en`) | `src/i18n/ui.ts` (`de`) |
+| Email, profiles, CV paths | `src/config/site.ts` | same file |
 
-Both home files follow the type in `src/data/types.ts`: if a field is missing in one language, `npm run check` fails.
+If a required home page field is missing in one language, `npm run check` fails. You can miss this if you run only `npm run build`.
 
-## Add a project (case study)
+## Add a project
 
-1. Copy an existing file, e.g. `src/content/projects/en/llm-forecasting.md`, to `src/content/projects/en/<slug>.md`. The file name becomes the URL: `/work/<slug>/`.
-2. Create the German version with the **same file name** in `src/content/projects/de/`. The build fails if a project exists in only one language.
-3. Fill in the frontmatter (`order` sets the position on the home page; `wide: true` makes the card span both columns and shows `figures`) and write the Problem / Approach / Results sections in Markdown. Optional: `chart` (result bars as a percentage of a reference; on the card only with `wide: true`) and `flow` (steps, shown only on the card).
-4. `npm run build`. The home page card, the case-study page, the next-project link and the sitemap update automatically.
+1. Copy a file, for example `src/content/projects/en/llm-forecasting.md`, to `src/content/projects/en/<slug>.md`. The file name determines the address `/work/<slug>/`.
+2. Write the German version under the same file name in `src/content/projects/de/`. The build stops if one of the two is missing.
+3. Fill in the fields at the top and write the Problem, Approach and Results sections. Use `order` to set the position of the card on the home page. With `wide: true` the card spans both columns and displays `figures` and `chart`. Only the card displays `flow`.
+4. Run `npm run build`. The build uses these files to generate the card and project page, set the "next project" link and update the sitemap.
 
 ## The background scene
 
-`src/scene/` draws the stars, the Earth and the clouds of the day theme on one canvas in plain WebGL2, without a library.
+The whole scene is drawn on one canvas. The files that draw it are in `src/scene/`.
 
-- `scenes.ts`: where the camera is in each section. A section names its shot with `data-shot`. Start here to move the Earth.
-- `index.ts`: the loop, the maps, the route and the way out when something fails.
-- `shaders.ts`: air, surface, clouds and stars. `globe.ts`: directions, cities, the real position of the sun.
-- With reduced motion it shows one still picture. Without WebGL2 or JavaScript the page is shorter. In dark mode it shows `src/assets/sunrise.webp`.
-- On portrait screens and at widths up to 1024px the globe sits above the About text. Elsewhere they sit side by side.
-- The maps in `src/assets/maps/` come from NASA images: `python3 scripts/make-maps.py <folder>`; the sources are listed in the script. Phones get the `-small` files. NASA asks for credit; it is in the footer.
+- To move the Earth in one section, look up the shot named in its `data-shot` attribute. The camera position for that shot is in `scenes.ts`.
+- `index.ts` runs the animation loop, loads the maps, draws the route and handles failures.
+- `shaders.ts` draws the atmosphere, the ground, the clouds and the stars.
+- `globe.ts` gives the positions of the cities and the sun.
 
-## Add or replace the CV PDFs
+If you prefer reduced motion, you see a still image. If WebGL2 or JavaScript is unavailable, the page is shorter and the night theme uses `src/assets/sunrise.webp`.
 
-1. Drop the file(s) into `public/cv/`, e.g. `public/cv/ruslan-hasanov-cv-en.pdf` and `public/cv/ruslan-hasanov-lebenslauf-de.pdf`.
-2. In `src/config/site.ts` set the paths, without `public`:
+I use `python3 scripts/make-maps.py <folder>` to make the maps in `src/assets/maps/` from NASA images. The script lists the source images. Phones load the smaller files marked `-small`. The footer contains the credit NASA requests.
+
+## CVs
+
+1. Put the PDFs into `public/cv/`.
+2. Set their paths in `src/config/site.ts`, omitting `public` from each path.
    ```ts
    cv: {
      en: '/cv/ruslan-hasanov-cv-en.pdf',
      de: '/cv/ruslan-hasanov-lebenslauf-de.pdf',
    },
    ```
-   While a value is `null`, no button for it appears (header, hero, mobile menu, contact). The header and hero link to the CV in the page language and fall back to the other one; the contact section lists every configured CV.
-3. `npm run build` to check, then commit and push.
+   If a path is `null`, its buttons disappear. If only one CV is there, both languages link to it.
+3. Build, check, commit and push.
 
-Remember: anything in `public/` is public. Check the PDF for a street address or date of birth before publishing it.
+Anyone can download files in `public/`. Before publishing a PDF, check whether it contains your street address or date of birth.
 
-## Images
+## Images and font
 
-- Font licence for VT323: `public/VT323-OFL.txt`. The links check compares the built copy with the original.
-- Profile photo: `src/assets/profile.jpg`. Astro resizes it to WebP at build time; the greyscale and crop are CSS in `src/components/Photo.astro`.
-- Social preview: `public/og.png` (1200x630) is rendered from `scripts/og-image.html` with headless Chrome: `npm run og` (macOS Chrome path by default; set `CHROME=/path/to/chrome` elsewhere). It shows "Available now": regenerate it when that changes.
-- Favicon: `public/favicon.svg`.
+- The font is VT323. Its licence is in `public/VT323-OFL.txt`.
+- Astro generates smaller WebP copies of `src/assets/profile.jpg`. The round shape and grey colour come from CSS.
+- The link preview in `public/og.png` includes the words "Available now". If that changes, run `npm run og` again. It uses Chrome to regenerate the image from `scripts/og-image.html`. Outside macOS, set `CHROME=/path/to/chrome`.
+- The favicon is `public/favicon.svg`.
 
-## Project layout
+## Folders
 
 ```
 src/
-  config/site.ts        site settings (links, CV paths)
-  data/                 home page copy per language (typed)
-  content/              Markdown collections: projects/, legal/
-  content.config.ts     collection schemas
-  i18n/                 routes per language, interface strings
-  components/           header, footer, hero, sections/, charts, case-study and legal page templates
-  scene/                the background scene
-  scripts/page.ts       fades sections in and starts the scene
-  layouts/BaseLayout    <head> (SEO, hreflang, Open Graph, JSON-LD), header, footer
-  styles/               global.css (tokens, base), fonts.css (self-hosted VT323)
-  pages/                routes: /, /work/[slug]/, /imprint/, /privacy/, /de/...
-scripts/                checks, share image, maps for the globe
+  config/       links and CV paths
+  data/         home page text, one file per language
+  content/      case studies and legal pages
+  i18n/         addresses per language, buttons and labels
+  components/   header, footer, sections, charts, page templates
+  scene/        the background scene
+  scripts/      fades sections in and starts the scene
+  layouts/      the frame of every page: head, header, footer
+  styles/       colours, base styles, font
+  pages/        the addresses
+scripts/        checks, share image, maps
 ```

@@ -22,28 +22,31 @@ chart:
     - { label: Best trained baseline, percent: 82, value: "−18 %" }
     - { label: Chronos-2, percent: 71, value: "−29 %", accent: true }
   note: Shorter is better. Preliminary pilot, the numbers can change.
-highlight: "My first 80 % intervals contained only 70–74 % of the true values. After recalibration, they contained 80 %."
+highlight: "In the preliminary pilot, 70–74 % of the readings fell within the 80 % intervals. After recalibration the share was 80 %. These figures can change."
 stack: [Python, PyTorch, Chronos-2, TimesFM-2.5, Moirai-2, DeepAR, PatchTST, FastAPI, Docker, Linux, HPC, SSH]
 links: []
 ---
 
 ## Problem
 
-A foundation model is a large model that is pretrained on many datasets. It can forecast a new time series without training on it. This is called zero-shot forecasting. Real sensor data from a city has gaps, outages and short histories. I test if the models still work on this data, and if they beat models that I train on the same data.
+A city sensor may have a short measurement history. Even for a sensor that has been in use for a long time, an outage can leave a gap in the readings.
+
+A time series foundation model has already been trained on many datasets. In my master’s thesis I compare the forecasts it makes without any further training (zero-shot) with those of models I train on the city’s sensor data.
 
 ## Approach
 
-I compare six pretrained models, such as Chronos-2 and TimesFM-2.5, with three groups of trained baselines: statistical, boosting and deep-learning models. I run each pretrained model zero-shot and fine-tuned (trained further on the sensor data).
+I run the comparison twice for each of the six pretrained models, including Chronos-2 and TimesFM-2.5. In the second run I first train the model further on the sensor data. This allows me to compare its forecasts before and after fine-tuning. The models trained for comparison include statistical, boosting and deep learning models.
 
-- Each model gives quantile forecasts: a range of likely values, not one number. I score them with quantile loss and with the coverage of the 80 % interval (the share of true values inside it).
-- Stress tests cover gaps and outages in the data. Each model makes 1,000+ rolling forecasts, and each forecast starts at a later point in time. The runs use 4× NVIDIA A100 GPUs.
-- Diebold-Mariano tests show if two models differ in accuracy. The Holm correction adjusts the results because I run many tests at once. I fixed the test protocol before the confirmatory test.
+Each time I move the starting point of the forecast forward, a different part of the sensor record enters the evaluation. I make more than 1,000 such rolling forecasts per model and test the effect of gaps and outages. The runs use four NVIDIA A100 GPUs.
+
+I use quantile loss to score the predicted quantiles. For the comparison of forecast accuracy I use Diebold-Mariano tests with the Holm correction for multiple comparisons. I fixed the protocol before the confirmatory test.
 
 ## Results
 
-> These are preliminary pilot results. The thesis is in progress, and the numbers can change.
+The following results are from a preliminary pilot. My thesis is still in progress and the numbers can change.
 
-- All six pretrained models beat the seasonal-naive reference in 30 of 30 tests. This simple reference repeats the last seasonal cycle.
-- Chronos-2 cut the 24-hour error by 29 % against this reference. The best trained baseline cut it by 18 %.
-- Before recalibration, the 80 % intervals contained 70–74 % of the true values. After recalibration, they contained 80 %.
-- A FastAPI service returns a forecast and its 80 % band in 0.5–1.7 s.
+In 30 out of 30 tests the six pretrained models did better than a forecast that simply repeated the last seasonal cycle. The 24-hour forecast error for Chronos-2 was 29 % below that of this seasonal-naive reference. For the best trained baseline it was 18 % below the same reference.
+
+How often did the reading fall within the forecast interval? For an 80 % interval I would expect this to be the case for about 80 out of every 100 readings. In the pilot only 70–74 % fell within the interval. After recalibration the share was 80 %.
+
+A FastAPI service returns a forecast with its 80 % interval in 0.5–1.7 seconds.

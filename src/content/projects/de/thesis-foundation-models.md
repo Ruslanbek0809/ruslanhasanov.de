@@ -22,28 +22,31 @@ chart:
     - { label: Beste trainierte Baseline, percent: 82, value: "−18 %" }
     - { label: Chronos-2, percent: 71, value: "−29 %", accent: true }
   note: Kürzer ist besser. Vorläufiger Pilot, die Werte können sich noch ändern.
-highlight: "Meine ersten 80-%-Intervalle enthielten nur 70–74 % der echten Werte. Nach der Rekalibrierung waren es 80 %."
+highlight: "In der vorläufigen Pilotstudie lagen 70–74 % der Messwerte in den 80-%-Intervallen. Nach der Rekalibrierung waren es 80 %. Die Werte können sich noch ändern."
 stack: [Python, PyTorch, Chronos-2, TimesFM-2.5, Moirai-2, DeepAR, PatchTST, FastAPI, Docker, Linux, HPC, SSH]
 links: []
 ---
 
 ## Problem
 
-Ein Foundation Model ist ein großes Modell, das auf vielen Datensätzen vortrainiert ist. Es kann eine neue Zeitreihe ohne eigenes Training prognostizieren. Das heißt Zero-Shot-Prognose. Echte Sensordaten einer Stadt haben Lücken, Ausfälle und kurze Historien. Ich prüfe, ob die Modelle mit diesen Daten zurechtkommen und ob sie Modelle schlagen, die ich auf denselben Daten trainiere.
+Von manchen Sensoren in einer Stadt liegen erst seit Kurzem Messwerte vor. Aber auch bei einem Sensor, der schon lange in Betrieb ist, kann durch einen Ausfall eine Lücke in der Messreihe entstehen.
+
+Ein Foundation Model für Zeitreihen wurde bereits mit vielen Datensätzen trainiert. In meiner Masterarbeit untersuche ich, wie gut es die Messwerte ohne weiteres Training vorhersagt (Zero-Shot-Prognose). Zum Vergleich trainiere ich andere Modelle auf den Sensordaten der Stadt.
 
 ## Vorgehen
 
-Ich vergleiche sechs vortrainierte Modelle, zum Beispiel Chronos-2 und TimesFM-2.5, mit drei Gruppen trainierter Baselines: statistische Modelle, Boosting und Deep Learning. Jedes vortrainierte Modell läuft zero-shot und feinabgestimmt (auf den Sensordaten weitertrainiert).
+Für jedes der sechs vortrainierten Modelle, darunter Chronos-2 und TimesFM-2.5, wiederhole ich den Vergleich, nachdem ich es auf den Sensordaten weitertrainiert habe. So kann ich die Prognosen vor und nach dem Fine-Tuning vergleichen. Als Vergleichsmodelle verwende ich statistische Verfahren, Boosting und Deep Learning.
 
-- Jedes Modell liefert Quantilsprognosen: einen Bereich wahrscheinlicher Werte statt einer einzelnen Zahl. Ich bewerte sie mit dem Quantile Loss und mit der Abdeckung des 80-%-Intervalls (dem Anteil echter Werte im Intervall).
-- Stresstests decken Lücken und Ausfälle in den Daten ab. Jedes Modell erstellt über 1.000 rollierende Prognosen. Jede Prognose beginnt an einem späteren Zeitpunkt. Die Läufe nutzen 4× NVIDIA A100.
-- Diebold-Mariano-Tests zeigen, ob sich zwei Modelle in der Genauigkeit unterscheiden. Die Holm-Korrektur gleicht aus, dass ich viele Tests gleichzeitig durchführe. Das Testprotokoll habe ich vor dem bestätigenden Test festgelegt.
+Mit jeder Prognose verschiebt sich der Zeitpunkt, ab dem die Messwerte vorhergesagt werden. Auf diese Weise erhalte ich für jedes Modell über 1.000 Prognosen. Ich untersuche auch, wie sich Messlücken und Ausfälle auswirken. Die Berechnungen laufen auf vier NVIDIA A100.
+
+Die vorhergesagten Quantile bewerte ich mit dem Quantile Loss. Unterschiede in der Prognosegenauigkeit prüfe ich mit Diebold-Mariano-Tests. Da ich mehrere Vergleiche durchführe, verwende ich die Holm-Korrektur. Das Testprotokoll habe ich vor der konfirmatorischen Untersuchung festgelegt.
 
 ## Ergebnisse
 
-> Das sind vorläufige Pilotergebnisse. Die Arbeit läuft noch, und die Werte können sich ändern.
+Die folgenden Zahlen stammen aus einer vorläufigen Pilotstudie. Die Arbeit ist noch nicht abgeschlossen und die Werte können sich ändern.
 
-- Alle sechs vortrainierten Modelle schlagen die saisonal-naive Referenz in 30 von 30 Tests. Diese einfache Referenz wiederholt den letzten saisonalen Zyklus.
-- Chronos-2 senkte den 24-h-Fehler gegenüber dieser Referenz um 29 %. Die beste trainierte Baseline senkte ihn um 18 %.
-- Vor der Rekalibrierung enthielten die 80-%-Intervalle 70–74 % der echten Werte. Danach waren es 80 %.
-- Ein FastAPI-Dienst liefert eine Prognose mit 80-%-Band in 0,5–1,7 s.
+In 30 von 30 Tests schnitten die sechs vortrainierten Modelle besser ab als die saisonal-naive Referenz. Diese wiederholt den letzten saisonalen Zyklus. Bei der Prognose für die nächsten 24 Stunden lag der Fehler von Chronos-2 um 29 % unter dem der Referenz. Beim besten der zum Vergleich trainierten Modelle waren es 18 %.
+
+Wie oft lag der Messwert im Prognoseintervall? Bei einem 80-%-Intervall würde ich das für etwa 80 von 100 Messwerten erwarten. In der Pilotstudie waren es nur 70–74 %, nach der Rekalibrierung 80 %.
+
+Ein FastAPI-Dienst liefert die Prognose mit dem 80-%-Intervall in 0,5–1,7 Sekunden.

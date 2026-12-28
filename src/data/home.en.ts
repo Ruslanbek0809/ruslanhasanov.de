@@ -128,7 +128,7 @@ const home: HomeContent = {
         name: 'sensbee_nvp',
         url: 'https://github.com/Ruslanbek0809/sensbee_nvp',
         lang: 'Python',
-        text: 'FastAPI service that predicts the next value of smart-city sensor data.',
+        text: 'FastAPI service that forecasts temperature and visitor counts at 15-minute intervals for the next 24 hours.',
       },
       {
         name: 'hw-verif-agent',
